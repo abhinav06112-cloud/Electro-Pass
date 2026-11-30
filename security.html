@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ea">
+  <meta name="description" content="How Electro Pass encrypts your vault: AES-256-GCM, PBKDF2 key derivation, local key custody and optional encrypted sync.">
+  <title>Security whitepaper — Electro Pass</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Electro Pass home">
+        <span class="brand__seal" aria-hidden="true">◉</span>
+        <span class="brand__name">Electro Pass<small>private by paper</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html#features">Features</a>
+        <a class="is-active" href="security.html">Whitepaper</a>
+        <a href="about.html">About</a>
+        <a href="download.html">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap page-head">
+      <div class="eyebrow eyebrow--accent">Public security whitepaper</div>
+      <h1 style="margin-top:14px">Security, <em class="italic">in plain words.</em></h1>
+      <p class="lead">This page describes what Electro Pass actually does today — not what a password manager ideally does. If a detail changes, this document changes with it.</p>
+      <div class="page-head__meta">
+        <span class="tag tag--on">Updated 30 Nov 2026</span>
+        <span class="tag">App version 2.0.0</span>
+        <span class="tag">No independent audit yet</span>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-bottom:30px">
+      <article class="prose">
+
+        <h2 id="summary">The short version</h2>
+        <p>Your vault is encrypted on your device with a random 256-bit vault key. That key is never stored in the clear: on the phone it is wrapped by a key derived from your four-digit PIN; for optional cloud sync it is wrapped separately by your account password and by a one-time recovery key. The server stores encrypted entries and wrapped keys. It never receives your PIN, your vault key, or a readable entry.</p>
+        <p class="note">Electro Pass is <b>end-to-end encrypted</b>. It is not “strict zero-knowledge” for account recovery, because Supabase handles your email and password and can reset that password. The recovery key — generated locally and shown once — is what keeps a password reset from exposing your vault.</p>
+
+        <h2 id="algorithms">Cryptography actually used</h2>
+        <table class="spec-table">
+          <thead>
+            <tr><th>Purpose</th><th>Algorithm</th><th>Parameters</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Vault &amp; cloud entries</td>
+              <td><b>AES-256-GCM</b></td>
+              <td>Fresh 12-byte random IV per record; 128-bit authentication tag; stored as <code>base64(IV ‖ ciphertext+tag)</code></td>
+            </tr>
+            <tr>
+              <td>PIN → device key</td>
+              <td><b>PBKDF2-HMAC-SHA256</b></td>
+              <td>16-byte random salt, 30,000 iterations, 32-byte output</td>
+            </tr>
+            <tr>
+              <td>Account password → cloud key</td>
+              <td><b>PBKDF2-HMAC-SHA256</b></td>
+              <td>16-byte random salt, 150,000 iterations, 32-byte output</td>
+            </tr>
+            <tr>
+              <td>Recovery key → cloud key</td>
+              <td><b>PBKDF2-HMAC-SHA256</b></td>
+              <td>Separate 16-byte salt, 100,000 iterations; 20 characters, normalised before use</td>
+            </tr>
+            <tr>
+              <td>Document photos</td>
+              <td><b>AES-256-GCM</b></td>
+              <td>Random 256-bit key kept in OS secure storage; one IV per file</td>
+            </tr>
+            <tr>
+              <td>One-time codes</td>
+              <td><b>HMAC-SHA1 / RFC 6238</b></td>
+              <td>30-second period, 6 digits; secrets live inside the encrypted vault</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">We do <b>not</b> currently use Argon2id or XChaCha20-Poly1305. PBKDF2 was chosen because it is available in the existing Flutter crypto stack without adding native dependencies. It is not memory-hard like Argon2id, so a long, unique account password and a safely stored recovery key matter. If we migrate, this table will be updated before the change ships.</p>
+
+        <h2 id="keys">The key hierarchy</h2>
+        <ul>
+          <li><b>Vault key (VK):</b> 32 cryptographically random bytes. It encrypts every entry. It lives in memory only while unlocked and is discarded on lock.</li>
+          <li><b>PIN wrap:</b> your PIN is stretched with PBKDF2 and used to encrypt the VK. The salt and wrapped VK are kept in Android secure storage, backed by the device keystore.</li>
+          <li><b>Password wrap:</b> the same VK is separately wrapped with a key derived from your account password. This copy is stored in your cloud profile.</li>
+          <li><b>Recovery wrap:</b> a third copy is wrapped with a key derived from the one-time recovery key. This is the backstop after a password reset.</li>
+          <li><b>Document key:</b> independent of the VK, stored in secure storage, used only for encrypted photo files.</li>
+        </ul>
+        <p>A wrong PIN, a wrong password, or any modified ciphertext makes AES-GCM authentication fail. There is no “partial” or corrupted unlock.</p>
+
+        <h2 id="server">What the server sees</h2>
+        <table class="spec-table">
+          <thead>
+            <tr><th>The server can see</th><th>The server never sees</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Your email address and sign-in session; encrypted entry blobs; wrapped copies of the VK; KDF salts and iteration counts; update timestamps and deletion markers.</td>
+              <td>Your PIN; the vault key; readable passwords, cards, IDs, notes or TOTP secrets; decrypted document bytes.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Each synced entry is encrypted independently before upload. Deletions are tombstones with a timestamp, so another device can remove the same entry without uploading plaintext metadata about it.</p>
+
+        <h2 id="local">On the device</h2>
+        <ul>
+          <li>The encrypted vault blob, salts and wrapped keys are held in <code>flutter_secure_storage</code>, which uses the Android Keystore where available.</li>
+          <li>Locking clears the in-memory VK, PIN key, decrypted draft and document cache.</li>
+          <li>Five failed PIN attempts trigger an exponentially increasing cooldown.</li>
+          <li>“Block screenshots” is on by default and sets Android's <code>FLAG_SECURE</code>; screenshots and the recent-apps preview appear black by design.</li>
+          <li>Autofill data is pushed to the native Android service encrypted with a hardware-backed key; the method channel is named <code>electro/autofill</code>.</li>
+        </ul>
+
+        <h2 id="export">Leaving is a first-class feature</h2>
+        <p>Settings → <b>Export your vault</b> (or Ctrl/⌘+K → “Export your vault”) writes one of two files to your Downloads folder:</p>
+        <ul>
+          <li><b>JSON backup</b> — every field, tag, custom field and attached document as base64. This is a complete, self-contained copy.</li>
+          <li><b>CSV spreadsheet</b> — one row per item, with every known field as a column. Documents are omitted.</li>
+        </ul>
+        <p class="note">Exports are deliberately <b>unencrypted</b> so you can import them elsewhere. Anyone with that file can read your secrets. Keep it private and delete it once you no longer need it.</p>
+
+        <h2 id="limits">Honest limitations</h2>
+        <ul>
+          <li>A compromised, unlocked device can read decrypted data from memory. Encryption at rest cannot prevent that.</li>
+          <li>A four-digit PIN is a convenience lock, not a strong secret. The real protection is the random vault key and the secure keystore.</li>
+          <li>If you lose both your account password and your recovery key, the cloud copy cannot be recovered. Keep the local device copy safe.</li>
+          <li>Account email and sync timestamps are metadata the server necessarily knows.</li>
+          <li>This code has not yet had an independent security audit. Treat version 2.0.0 as early software.</li>
+        </ul>
+
+        <h2 id="contact">Who is accountable</h2>
+        <p>Electro Pass is maintained by <b>Secatecagility</b>. Questions, vulnerability reports and security disagreements are welcome at <a href="mailto:secatecagility@gmail.com?subject=Electro%20Pass%20security">secatecagility@gmail.com</a>. Please report suspected vulnerabilities privately before publishing them.</p>
+        <p style="margin-top:22px"><a class="btn btn--outline" href="download.html">Download the app</a></p>
+
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Electro Pass · v2.0.0</span>
+      <nav aria-label="Footer">
+        <a href="index.html#features">Features</a>
+        <a href="security.html">Whitepaper</a>
+        <a href="about.html">About</a>
+        <a href="download.html">Download</a>
+        <a href="mailto:secatecagility@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
+</body>
+</html>

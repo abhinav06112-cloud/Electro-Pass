@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ea">
+  <meta name="description" content="Electro Pass is a quiet, offline-first password vault with a warm paper-and-ink interface, encrypted documents, autofill and one-time codes.">
+  <title>Electro Pass — passwords, on quiet paper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Electro Pass home">
+        <span class="brand__seal" aria-hidden="true">◉</span>
+        <span class="brand__name">Electro Pass<small>private by paper</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="security.html">Whitepaper</a>
+        <a href="about.html">About</a>
+        <a href="#preview">Preview</a>
+        <a class="btn btn--primary btn--small" href="download.html">Download APK</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ----------------------------------------------------------- hero -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <div class="eyebrow eyebrow--accent">Offline-first password vault</div>
+          <h1 class="hero__title">Your passwords,<em class="italic">beautifully protected.</em></h1>
+          <p class="lead">
+            A calm home for logins, cards, IDs, documents and one-time codes.
+            Everything is encrypted on your phone before it ever goes anywhere.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="download.html">
+              Download for Android <span aria-hidden="true">↓</span>
+            </a>
+            <a class="btn btn--outline" href="#features">See how it works</a>
+          </div>
+          <div class="hero__fine"><i aria-hidden="true"></i> No account required. Your vault works fully offline.</div>
+        </div>
+
+        <!-- A CSS-only glimpse of the real app home screen -->
+        <div class="demo-stage" id="preview" aria-label="Preview of the Electro Pass home screen">
+          <div class="demo-phone">
+            <div class="demo-brand">
+              <div class="demo-seal" aria-hidden="true">◉</div>
+              <b>ELECTRO PASS</b>
+              <hr>
+            </div>
+            <div class="demo-greeting">
+              <small>Sunday, November 22</small>
+              <strong>Good morning,<em>Alex.</em></strong>
+              <p>Everything is in its place.</p>
+            </div>
+            <div class="demo-overview">
+              <div class="demo-overview__top">
+                <span>OVERVIEW</span>
+                <span class="demo-overview__score">86<small> / 100</small></span>
+              </div>
+              <h3>Looking strong</h3>
+              <div class="demo-track"><i></i></div>
+              <p>42 items protected · Synced just now</p>
+            </div>
+            <div class="demo-recent">
+              <div class="demo-recent__head"><span>RECENT</span><span>View all</span></div>
+              <div class="demo-row">
+                <div class="demo-row__tile">G</div>
+                <div><b>Google</b><small>alex@gmail.com</small></div>
+                <time>2m</time>
+              </div>
+              <div class="demo-row">
+                <div class="demo-row__tile demo-row__tile--clay">I</div>
+                <div><b>Instagram</b><small>alexstudio</small></div>
+                <time>1d</time>
+              </div>
+              <div class="demo-row">
+                <div class="demo-row__tile demo-row__tile--gold">▤</div>
+                <div><b>HDFC Credit Card</b><small>•••• 4821</small></div>
+                <time>2d</time>
+              </div>
+            </div>
+            <div class="demo-nav" aria-hidden="true">
+              <i class="on">⌂</i><i>▤</i><b>＋</b><i>⇄</i><i>☰</i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------- proof -->
+    <section class="proof" aria-label="At a glance">
+      <div class="wrap">
+        <div><b>AES-256-GCM</b><span>On-device encryption</span></div>
+        <div><b>PIN locked</b><span>Quick, private unlock</span></div>
+        <div><b>No plaintext</b><span>In the cloud, ever</span></div>
+        <div><b>Android autofill</b><span>Optional, opt-in</span></div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------- features -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section__head">
+          <div class="eyebrow eyebrow--accent">What you get</div>
+          <h2 style="margin-top:14px">Everything you need.<br>Nothing you don't.</h2>
+          <p class="lead">The home screen shows only a greeting, an overview and what you touched last. The rest is one quiet tap away.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">◈</div>
+            <h3>A quieter home</h3>
+            <p>Centred, paper-like and deliberately sparse. Your name, your overview, your recent items — that's it.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">◇</div>
+            <h3>Encrypted first</h3>
+            <p>A random vault key is sealed under your PIN. Entries are encrypted with AES-256-GCM before being saved or synced.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">⌁</div>
+            <h3>Works offline</h3>
+            <p>No sign-in required. Use the whole vault on a plane, in a basement, or anywhere with no signal at all.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">⇄</div>
+            <h3>Autofill, your way</h3>
+            <p>Optional Android autofill service with a confirmation step, so nothing fills in without you noticing.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">⏱</div>
+            <h3>Codes &amp; documents</h3>
+            <p>RFC 6238 one-time codes, plus encrypted photos and documents kept in a separate secure store.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">↓</div>
+            <h3>Leave anytime</h3>
+            <p>One tap exports the whole vault as portable JSON or CSV — documents included. No lock-in, no hostage data.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------- security -->
+    <section class="section section--tint" id="security">
+      <div class="wrap security">
+        <div>
+          <div class="eyebrow eyebrow--accent">Security notes</div>
+          <h2 style="margin-top:14px">Your keys.<br>Your call.</h2>
+          <p class="lead" style="margin-top:18px">Supabase sync is optional and end-to-end encrypted. The server never sees your vault key, your PIN, or a readable entry.</p>
+          <div class="note" style="margin-top:28px">Forgot your account password? A recovery key can unwrap your encrypted cloud copy — generated locally, shown once. <a href="security.html" style="color:var(--primary);font-weight:800">Read the full security whitepaper →</a></div>
+        </div>
+        <div class="security__list">
+          <div class="security__item"><i>✓</i><div><b>PBKDF2-HMAC-SHA256</b><span>PIN-derived key with a work factor tuned for everyday unlocks.</span></div></div>
+          <div class="security__item"><i>✓</i><div><b>Random 256-bit vault key</b><span>Never written to disk in the clear; cleared from memory when you lock.</span></div></div>
+          <div class="security__item"><i>✓</i><div><b>Wrong key always fails</b><span>Authenticated encryption means tampering or a bad PIN cannot produce readable data.</span></div></div>
+          <div class="security__item"><i>✓</i><div><b>Extra lockouts</b><span>Repeated failed PIN attempts trigger a cooldown before another try.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- cta -->
+    <section class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Ready to keep things tidy?</h2>
+          <p>Install the APK, set a four-digit PIN, and start with an empty vault that is already yours.</p>
+        </div>
+        <a class="btn btn--primary" href="download.html">Get the APK <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Electro Pass · v2.0.0</span>
+      <nav aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="security.html">Whitepaper</a>
+        <a href="about.html">About</a>
+        <a href="download.html">Download</a>
+        <a href="mailto:secatecagility@gmail.com">Feedback</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
+</body>
+</html>

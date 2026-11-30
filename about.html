@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ea">
+  <meta name="description" content="Who is accountable for Electro Pass, how to contact the maintainer, and how to leave with your data.">
+  <title>About &amp; contact — Electro Pass</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Electro Pass home">
+        <span class="brand__seal" aria-hidden="true">◉</span>
+        <span class="brand__name">Electro Pass<small>private by paper</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html#features">Features</a>
+        <a href="security.html">Whitepaper</a>
+        <a class="is-active" href="about.html">About</a>
+        <a href="download.html">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap page-head">
+      <div class="eyebrow eyebrow--accent">Accountability</div>
+      <h1 style="margin-top:14px">A real person,<em class="italic"> not an anonymous app.</em></h1>
+      <p class="lead">Electro Pass is a personal project published under one public contact address. There is no anonymous collective and no company hiding behind a form.</p>
+      <div class="page-head__meta">
+        <span class="tag tag--on">Public contact</span>
+        <span class="tag">Security reports welcome</span>
+        <span class="tag">No data hostage</span>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-bottom:30px">
+      <article class="prose">
+        <h2 id="who">Who is behind it</h2>
+        <p>Electro Pass is published by the maintainer reachable at <a href="mailto:secatecagility@gmail.com">secatecagility@gmail.com</a>. That inbox is the single accountable channel for the project: security reports, bugs, feature requests and questions about how your data is handled all reach the same person.</p>
+
+        <h2 id="contact">Contact</h2>
+        <ul>
+          <li><b>General &amp; feature requests:</b> <a href="mailto:secatecagility@gmail.com?subject=Electro%20Pass">secatecagility@gmail.com</a></li>
+          <li><b>Security reports:</b> <a href="mailto:secatecagility@gmail.com?subject=Electro%20Pass%20security">secatecagility@gmail.com</a> — please report privately first so users are not put at risk.</li>
+          <li><b>Data &amp; exit questions:</b> the same address. Exports are built into the app, but I will help if a format is missing.</li>
+        </ul>
+
+        <h2 id="exit">You can leave at any time</h2>
+        <p>Settings → <b>Export your vault</b> writes a complete JSON backup — including attached documents as base64 — or a flat CSV to your Downloads folder. Both are plain, portable files you can take to another password manager. No account cancellation, no support ticket, no permission needed.</p>
+        <p class="note">Exports are unencrypted on purpose. Keep the file private and delete it once you have moved your data.</p>
+
+        <h2 id="promise">What I ask of you</h2>
+        <p>Please use a long, unique account password, save the one-time recovery key, and report security problems privately before publishing them. Version 2.0.0 has not had an independent audit; treat it as early software.</p>
+
+        <p style="margin-top:26px"><a class="btn btn--primary" href="security.html">Read the security whitepaper</a></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Electro Pass · v2.0.0</span>
+      <nav aria-label="Footer">
+        <a href="index.html#features">Features</a>
+        <a href="security.html">Whitepaper</a>
+        <a href="about.html">About</a>
+        <a href="download.html">Download</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
+</body>
+</html>
